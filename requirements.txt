@@ -1,0 +1,10 @@
+# Install torch==2.8.0 from the CUDA 12.6 or CPU index first (see README).
+torch==2.8.0
+numpy==2.2.6
+pandas==2.3.2
+SimpleITK==2.5.2
+opencv-python-headless==4.12.0.88
+scipy==1.16.2
+PyYAML==6.0.2
+matplotlib==3.10.6
+tensorboard==2.20.0

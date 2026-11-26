@@ -1,0 +1,17 @@
+/checkpoints/
+/experiments/
+/data/
+/datasets/
+/results/
+/.conda/
+/.venv/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.nii
+*.nii.gz
+*.mhd
+*.raw
+.ipynb_checkpoints/
+.DS_Store

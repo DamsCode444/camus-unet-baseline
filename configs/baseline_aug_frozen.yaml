@@ -1,0 +1,44 @@
+seed: 42
+model: camus_unet1_table
+data:
+  root: data/CAMUS/database_nifti
+  manifest: splits/camus_endpoints.csv
+  size:
+  - 256
+  - 256
+  cache: true
+  augmentation: true
+training:
+  epochs: 200
+  min_epochs: 50
+  early_stopping_patience: 30
+  batch_size: 8
+  accumulation_steps: 4
+  optimizer: adam
+  learning_rate: 0.0001
+  weight_decay: 0.0
+  amp: false
+  num_workers: 0
+  deterministic: true
+  tensorboard: true
+  initialization: kaiming_relu
+  output_init_gain: 0.1
+  max_grad_norm: 1.0
+  zero_gradient_patience: 3
+loss:
+  name: dice_ce
+  include_background: true
+  smooth: 1.0e-06
+  ce_weight: 1.0
+selection:
+  metric: validation_mean_foreground_dice
+  aggregation: per_image_then_mean_of_three_foreground_structures
+evaluation:
+  split: validation
+  native_grid: true
+  postprocessing: none
+  hd95: maximum_of_directed_95th_percentiles
+  assd: mean_of_all_bidirectional_boundary_point_distances
+  surface_connectivity: 4
+  both_empty: overlap_one_and_distance_zero
+  one_empty: overlap_zero_and_distance_infinity
